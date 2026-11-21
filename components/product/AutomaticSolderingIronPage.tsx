@@ -395,32 +395,6 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </section>
 
-          <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 lg:px-8">
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={scrollToOrderForm}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
-              >
-                <Icon name="cart" size={16} />
-                اطلب الآن
-              </button>
-            </div>
-          </div>
-
-          <section className="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={scrollToOrderForm}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
-              >
-                <Icon name="cart" size={16} />
-                اطلب الآن
-              </button>
-            </div>
-          </section>
-
           <section className="bg-[#0d1d2d] py-10 text-white">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mb-6 max-w-3xl lg:mb-10">
@@ -732,7 +706,7 @@ export default function AutomaticSolderingIronPage() {
                 <div className="flex min-w-0 items-center gap-2 text-center">
                   <div>
                     <div className="text-[10px] font-bold text-slate-300">الدفع عند الاستلام</div>
-                    <div className="text-base font-black text-white">{total} درهم</div>
+                    <div className="text-base font-black text-white">{PRICE_MAD} درهم</div>
                   </div>
                 </div>
 
