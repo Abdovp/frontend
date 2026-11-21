@@ -21,31 +21,13 @@ type FormState = {
 };
 
 const PRODUCT_ID = 'automatic-soldering-iron-pack';
-const PRICE_VARIANTS = {
-  A: { single: 199, bundle: 329 },
-  B: { single: 189, bundle: 300 },
-} as const;
-type PriceVariant = keyof typeof PRICE_VARIANTS;
-const PRICE_MAD = PRICE_VARIANTS.A.single;
-const ALT_PRICE_MAD = PRICE_VARIANTS.A.bundle;
+const PRICE_MAD = 199;
+const ALT_PRICE_MAD = 329;
 const PRICE_OPTIONS = [PRICE_MAD, ALT_PRICE_MAD] as const;
 const QUANTITY_OPTIONS = [1, 2, 3] as const;
 const PRODUCT_NAME = 'Automatic Soldering Iron + Precision Wire Cutter Pack';
 const PRODUCT_NAME_AR = 'باك مكواة اللحام الآلي + قاطع الأسلاك الدقيق';
 const ORDER_BUTTON_TEXT = 'اطلب الآن';
-
-const getInitialPriceVariant = (): PriceVariant => {
-  if (typeof window === 'undefined') return 'A';
-
-  const storedVariant = window.sessionStorage.getItem('soldering-pack-price-variant');
-  if (storedVariant === 'A' || storedVariant === 'B') {
-    return storedVariant;
-  }
-
-  const variant = Math.random() < 0.5 ? 'A' : 'B';
-  window.sessionStorage.setItem('soldering-pack-price-variant', variant);
-  return variant;
-};
 
 const galleryCards = [
   { title: 'مكواة اللحام', accent: 'from-sky-500/20 via-sky-400/5 to-transparent' },
@@ -72,19 +54,9 @@ export default function AutomaticSolderingIronPage() {
     name: '',
     phone: '',
   });
-  const [priceVariant, setPriceVariant] = useState<PriceVariant>('A');
-  const [selectedPrice, setSelectedPrice] = useState<number>(PRICE_VARIANTS.A.single);
+  const [selectedPrice, setSelectedPrice] = useState<number>(PRICE_MAD);
   const [quantity, setQuantity] = useState<number>(1);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-
-  const currentPriceVariant = PRICE_VARIANTS[priceVariant];
-  const priceOptions = [currentPriceVariant.single, currentPriceVariant.bundle] as const;
-
-  useEffect(() => {
-    const variant = getInitialPriceVariant();
-    setPriceVariant(variant);
-    setSelectedPrice(PRICE_VARIANTS[variant].single);
-  }, []);
 
   useEffect(() => {
     void router.prefetch('/thank-you');
@@ -107,9 +79,9 @@ export default function AutomaticSolderingIronPage() {
     trackViewContent({
       productId: PRODUCT_ID,
       name: PRODUCT_NAME_AR,
-      price: currentPriceVariant.single,
+      price: PRICE_MAD,
     });
-  }, [currentPriceVariant.single]);
+  }, []);
 
   const total = selectedPrice * quantity;
 
@@ -136,7 +108,7 @@ export default function AutomaticSolderingIronPage() {
     },
     {
       q: 'شحال ثمن الباك؟',
-      a: `ثمن الباك هو ${currentPriceVariant.single} درهم.`,
+      a: `ثمن الباك هو ${PRICE_MAD} درهم.`,
     },
     {
       q: 'واش التوصيل مجاني؟',
@@ -249,7 +221,7 @@ export default function AutomaticSolderingIronPage() {
         <meta property="og:title" content="باك مكواة اللحام الآلي + قاطع الأسلاك الدقيق | بويا شوب" />
         <meta
           property="og:description"
-          content={`جوج أدوات ضروريين لأي واحد كيخدم فالإلكترونيات! مكواة لحام بنظام تغذية سلك اللحام وقاطع أسلاك دقيق، بثمن ${currentPriceVariant.single} درهم، توصيل مجاني، الدفع عند الاستلام.`}
+          content={`جوج أدوات ضروريين لأي واحد كيخدم فالإلكترونيات! مكواة لحام بنظام تغذية سلك اللحام وقاطع أسلاك دقيق، بثمن ${PRICE_MAD} درهم، توصيل مجاني، الدفع عند الاستلام.`}
         />
       </Head>
 
@@ -318,7 +290,7 @@ export default function AutomaticSolderingIronPage() {
                 <div className="space-y-3">
                   <div className="space-y-2">
                     <div className="mb-1 text-right text-sm font-black text-slate-800">اختر العرض</div>
-                    {priceOptions.map((price, index) => (
+                    {PRICE_OPTIONS.map((price, index) => (
                       <button
                         key={price}
                         type="button"
@@ -343,12 +315,12 @@ export default function AutomaticSolderingIronPage() {
                           {index === 1 ? (
                             <div className="flex items-center gap-2">
                               <span className="text-[1.4rem] font-black leading-none text-slate-900">{price} درهم</span>
-                              <span className="text-xs font-medium text-slate-400 line-through">{priceVariant === 'A' ? '400' : '350'} درهم</span>
+                              <span className="text-xs font-medium text-slate-400 line-through">400 درهم</span>
                             </div>
                           ) : (
                             <div className="text-[1.4rem] font-black leading-none text-slate-900">{price} درهم</div>
                           )}
-                          {index === 0 ? <div className="mt-1 text-[10px] text-emerald-600">توصيل مجاني</div> : <div className="mt-1 text-[10px] text-amber-700">{priceVariant === 'A' ? 'وفر 49 درهم' : 'وفر 45 درهم'}</div>}
+                          {index === 0 ? <div className="mt-1 text-[10px] text-emerald-600">توصيل مجاني</div> : <div className="mt-1 text-[10px] text-amber-700">وفر 71 درهم</div>}
                         </div>
                       </button>
                     ))}
@@ -436,6 +408,19 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </div>
 
+          <section className="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={scrollToOrderForm}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
+              >
+                <Icon name="cart" size={16} />
+                اطلب الآن
+              </button>
+            </div>
+          </section>
+
           <section className="bg-[#0d1d2d] py-10 text-white">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mb-6 max-w-3xl lg:mb-10">
@@ -478,6 +463,19 @@ export default function AutomaticSolderingIronPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={scrollToOrderForm}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
+              >
+                <Icon name="cart" size={16} />
+                اطلب الآن
+              </button>
             </div>
           </section>
 
@@ -525,6 +523,19 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </section>
 
+          <section className="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={scrollToOrderForm}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
+              >
+                <Icon name="cart" size={16} />
+                اطلب الآن
+              </button>
+            </div>
+          </section>
+
           <section className="bg-[#f0f5ff] py-14">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mb-8 text-center">
@@ -554,6 +565,19 @@ export default function AutomaticSolderingIronPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={scrollToOrderForm}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f6bb3f] px-6 py-3 text-sm font-black text-slate-900 shadow-[0_12px_24px_rgba(246,187,63,0.3)] transition hover:-translate-y-0.5"
+              >
+                <Icon name="cart" size={16} />
+                اطلب الآن
+              </button>
             </div>
           </section>
 
