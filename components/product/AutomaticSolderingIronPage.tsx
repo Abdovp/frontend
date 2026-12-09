@@ -231,10 +231,10 @@ export default function AutomaticSolderingIronPage() {
         <main>
           <section id="page-hero" className="bg-white text-slate-900">
             <div className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10">
-              <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-14">
                 <div className="space-y-6">
                   <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 p-0 shadow-[0_20px_40px_rgba(15,23,42,0.08)] backdrop-blur-sm">
-                    <div className="relative h-[420px] overflow-hidden bg-slate-100 sm:h-[460px] lg:h-[500px]">
+                    <div className="relative h-[420px] overflow-hidden bg-slate-100 sm:h-[460px] lg:h-[520px] xl:h-[560px]">
                       <Image
                         src={solderingPackHeroImage}
                         alt="باك مكواة اللحام الآلي + قاطع الأسلاك الدقيق"
@@ -395,7 +395,7 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </section>
 
-          <section className="bg-[#0d1d2d] py-10 text-white">
+          <section className="bg-[#0d1d2d] py-10 text-white lg:py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mb-6 max-w-3xl lg:mb-10">
                 <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-200">
@@ -453,43 +453,43 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </section>
 
-          <section className="bg-white py-14">
+          <section className="bg-white py-14 lg:py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="mb-8 max-w-3xl lg:mb-12">
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">
-                  <Icon name="spark" size={14} />
-                  قاطع متعدد الاستخدامات
+              <div className="lg:grid lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-10 xl:gap-14">
+                <div className="mb-8 max-w-3xl lg:col-start-1 lg:row-start-1 lg:mb-6">
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">
+                    <Icon name="spark" size={14} />
+                    قاطع متعدد الاستخدامات
+                  </div>
+                  <h2 className="text-3xl font-black text-slate-900 lg:text-5xl">قاطع متعدد الاستخدامات</h2>
+                  <p className="mt-4 text-base leading-8 text-slate-600 lg:text-lg lg:leading-9">
+                    قاطع أسلاك دقيق مخصص لقطع الأسلاك الصغيرة وأطراف المكونات الإلكترونية.
+                  </p>
                 </div>
-                <h2 className="text-3xl font-black text-slate-900 lg:text-5xl">قاطع متعدد الاستخدامات</h2>
-                <p className="mt-4 text-base leading-8 text-slate-600 lg:text-lg lg:leading-9">
-                  قاطع أسلاك دقيق مخصص لقطع الأسلاك الصغيرة وأطراف المكونات الإلكترونية.
-                </p>
-              </div>
 
-              <div className="space-y-6">
-                <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-[#f6f8fc] shadow-[0_24px_45px_rgba(15,23,42,0.04)]">
-                  <div className="relative h-[420px] overflow-hidden bg-white sm:h-[500px] lg:h-[620px]">
+                <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-[#f6f8fc] shadow-[0_24px_45px_rgba(15,23,42,0.04)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                  <div className="relative h-[420px] overflow-hidden bg-white sm:h-[500px] lg:h-[560px]">
                     <Image
                       src={wireCutterPhoto}
                       alt="قاطع أسلاك متعدد الاستخدامات"
                       fill
-                      className="object-cover object-center scale-[1.02]"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:grid-cols-1 xl:grid-cols-2 lg:gap-5">
                   {[
                     { title: 'قطع دقيق', body: 'مناسب للأسلاك الصغيرة.', icon: 'check' },
                     { title: 'تحكم أفضل', body: 'مفيد في المشاريع الدقيقة وأعمال الإصلاح.', icon: 'pin' },
                     { title: 'قاطع متعدد الاستخدامات', body: 'أداة عملية في نفس الباك.', icon: 'shield' },
                   ].map((item) => (
-                    <div key={item.title} className="rounded-[24px] border border-slate-200 bg-slate-50 p-5 shadow-[0_18px_32px_rgba(15,23,42,0.03)] lg:min-h-[220px] lg:p-6">
-                      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 lg:h-14 lg:w-14">
-                        <Icon name={item.icon as any} size={22} />
+                    <div key={item.title} className="rounded-[24px] border border-slate-200 bg-slate-50 p-5 shadow-[0_18px_32px_rgba(15,23,42,0.03)] lg:min-h-[150px] lg:p-5">
+                      <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                        <Icon name={item.icon as any} size={20} />
                       </div>
-                      <h3 className="text-xl font-black text-slate-900 lg:text-2xl">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-7 text-slate-600 lg:text-base">{item.body}</p>
+                      <h3 className="text-lg font-black text-slate-900">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-slate-600">{item.body}</p>
                     </div>
                   ))}
                 </div>
@@ -510,34 +510,36 @@ export default function AutomaticSolderingIronPage() {
             </div>
           </section>
 
-          <section className="bg-[#f0f5ff] py-14">
+          <section className="bg-[#f0f5ff] py-14 lg:py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="mb-8 text-center">
-                <h2 className="text-3xl font-black text-slate-900 sm:text-4xl">جوج أدوات مكملين لبعضياتهم، فباك واحد!</h2>
-              </div>
-
-              <div className="mb-8 flex justify-center">
-                <div className="relative h-[420px] w-full max-w-5xl overflow-hidden rounded-[28px] border border-sky-200 bg-white shadow-[0_16px_28px_rgba(15,23,42,0.05)]">
-                  <Image
-                    src={solderingPackImage}
-                    alt="منتج باك اللحام الاوتوماتيكي + قاطع الأسلاك"
-                    fill
-                    className="object-cover object-center"
-                  />
+              <div className="lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-10 xl:gap-14">
+                <div className="mb-8 text-center lg:col-start-2 lg:row-start-1 lg:mb-6 lg:text-right">
+                  <h2 className="text-3xl font-black text-slate-900 sm:text-4xl">جوج أدوات مكملين لبعضياتهم، فباك واحد!</h2>
                 </div>
-              </div>
 
-              <div className="grid gap-5 lg:grid-cols-3">
-                {[
-                  { title: 'لحام اوتوماتيكي', text: 'مكواة اللحام كتعاونك فعمليات اللحام وربط المكونات الإلكترونية.' },
-                  { title: 'قاطع متعدد الاستخدامات', text: 'قاطع الأسلاك كيساعدك فالتقليم وقطع الأطراف والأسلاك الدقيقة.' },
-                  { title: 'باك اللحام الاوتوماتيكي + قاطع الأسلاك', text: 'جوج أدوات مختلفة الاستعمال مجموعين فطلب واحد.' },
-                ].map((item) => (
-                  <div key={item.title} className="rounded-[28px] border border-sky-200 bg-white p-5 text-center shadow-[0_18px_32px_rgba(15,23,42,0.04)]">
-                    <h3 className="text-lg font-black text-slate-900">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+                <div className="mb-8 flex justify-center lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mb-0">
+                  <div className="relative h-[420px] w-full overflow-hidden rounded-[28px] border border-sky-200 bg-white shadow-[0_16px_28px_rgba(15,23,42,0.05)] sm:h-[500px] lg:h-[560px]">
+                    <Image
+                      src={solderingPackImage}
+                      alt="منتج باك اللحام الاوتوماتيكي + قاطع الأسلاك"
+                      fill
+                      className="object-cover object-center"
+                    />
                   </div>
-                ))}
+                </div>
+
+                <div className="grid gap-5 lg:col-start-2 lg:row-start-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {[
+                    { title: 'لحام اوتوماتيكي', text: 'مكواة اللحام كتعاونك فعمليات اللحام وربط المكونات الإلكترونية.' },
+                    { title: 'قاطع متعدد الاستخدامات', text: 'قاطع الأسلاك كيساعدك فالتقليم وقطع الأطراف والأسلاك الدقيقة.' },
+                    { title: 'باك متكامل', text: 'جوج أدوات مختلفة الاستعمال مجموعين فطلب واحد.' },
+                  ].map((item) => (
+                    <div key={item.title} className="rounded-[28px] border border-sky-200 bg-white p-5 text-center shadow-[0_18px_32px_rgba(15,23,42,0.04)]">
+                      <h3 className="text-lg font-black text-slate-900">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
