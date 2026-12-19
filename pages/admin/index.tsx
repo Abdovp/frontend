@@ -21,7 +21,6 @@ export default function AdminDashboardPage() {
     let cancelled = false;
     setLoading(true);
     setError('');
-    setMetrics(null);
     fetchAdminMetrics(from, to)
       .then((data) => {
         if (!cancelled) setMetrics(data);
@@ -37,6 +36,13 @@ export default function AdminDashboardPage() {
     };
   }, [from, to, reloadKey]);
 
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setReloadKey((key) => key + 1);
+    }, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <AdminLayout title="Overview">
       <div className="space-y-6">
@@ -48,6 +54,16 @@ export default function AdminDashboardPage() {
             setTo(nextTo);
           }}
         />
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setReloadKey((key) => key + 1)}
+            disabled={loading}
+            className="admin-btn-secondary disabled:opacity-50"
+          >
+            {loading ? 'Refreshing…' : 'Refresh metrics'}
+          </button>
+        </div>
 
         {loading ? (
           <div className="admin-panel text-center text-sm text-admin-muted">Loading metrics...</div>

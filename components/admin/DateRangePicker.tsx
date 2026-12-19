@@ -23,7 +23,9 @@ export default function DateRangePicker({ from, to, onChange }: Props) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h3 className="admin-panel__title">Date range</h3>
-          <p className="mt-1 text-xs text-admin-muted">Metrics include Morocco IP traffic only</p>
+          <p className="mt-1 text-xs text-admin-muted">
+            Sales include all countries; traffic excludes blocked IPs.
+          </p>
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <div>
