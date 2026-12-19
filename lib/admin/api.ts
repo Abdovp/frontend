@@ -76,7 +76,7 @@ async function adminFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export async function fetchAdminMetrics(fromDate: string, toDate: string) {
-  const params = new URLSearchParams({ from: fromDate, to: toDate, morocco_only: 'true' });
+  const params = new URLSearchParams({ from: fromDate, to: toDate, morocco_only: 'false' });
   return adminFetch<AdminMetrics>(`/api/admin/metrics?${params}`);
 }
 
