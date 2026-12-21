@@ -198,6 +198,7 @@ export default function AutomaticSolderingIronPage() {
 
       trackPurchase({
         eventId,
+        facebookCapiSent: result.capi_sent.includes('facebook'),
         value: orderTotal,
         items: items.map((item) => ({ productId: item.id, name: item.name, price: item.price, quantity: item.quantity })),
       });

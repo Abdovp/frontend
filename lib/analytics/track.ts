@@ -161,7 +161,9 @@ export function trackPurchase(payload: PurchasePayload) {
 
   // Purchase is stored by POST /api/orders (order + order_items + tracking_events + CAPI).
   whenPixelsReady(() => {
-    trackFacebook('Purchase', facebookParams, payload.eventId);
+    if (!payload.facebookCapiSent) {
+      trackFacebook('Purchase', facebookParams, payload.eventId);
+    }
     trackTikTok('Purchase', tiktokParams, payload.eventId);
     trackSnapchat('Purchase', snapParams, payload.eventId);
   });

@@ -7,6 +7,7 @@ export type AnalyticsItem = {
 
 export type PurchasePayload = {
   eventId: string;
+  facebookCapiSent?: boolean;
   value: number;
   items: AnalyticsItem[];
 };

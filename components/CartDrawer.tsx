@@ -320,6 +320,7 @@ function CheckoutModal({ onClose, items, total }: CheckoutModalProps) {
 
       trackPurchase({
         eventId,
+        facebookCapiSent: result.capi_sent.includes('facebook'),
         value: total,
         items: items.map((item) => ({
           productId: item.id,

@@ -269,6 +269,7 @@ export default function OralIrrigatorPage() {
 
       trackPurchase({
         eventId,
+        facebookCapiSent: result.capi_sent.includes('facebook'),
         value: activeOffer.price,
         items: orderItems.map((item) => ({
           productId: item.id,
